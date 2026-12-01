@@ -2393,6 +2393,7 @@
   "summary": "In 1..n, find the number that repeats and the one that is missing.",
   "links": {
    "practice": "https://takeuforward.org/practice/dsa/find-the-repeating-and-missing-number",
+   "leetcode": "https://leetcode.com/problems/set-mismatch/",
    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/find-the-missing-and-repeating-numbers-in-an-array",
    "video": "https://youtu.be/2D0D8HE6uak"
   },
