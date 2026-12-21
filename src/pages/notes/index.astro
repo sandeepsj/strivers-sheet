@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import NotesList from '../../components/NotesList.tsx';
+import ExportNotes from '../../components/ExportNotes.tsx';
+import { exportTargets } from '../../lib/export';
 import { noteKey, problems, sheets, url } from '../../lib/data';
 
 const targets: Record<string, { title: string; href: string; kind: string }> = {};
@@ -17,5 +19,6 @@ for (const s of sheets)
 <Base title="My notes · Sheet Tracker">
   <h1>My notes</h1>
   <p class="muted">Stored as Markdown files in <code>Strivers Sheet/notes</code> in your Google Drive.</p>
+  <ExportNotes client:load keys={Object.keys(exportTargets())} source={url('/export/all.json')} title="Sheet Tracker notes" />
   <NotesList client:load targets={targets} />
 </Base>

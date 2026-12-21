@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import FilterBar from '../../components/FilterBar.astro';
 import GroupList from '../../components/GroupList.astro';
 import Progress from '../../components/Progress.tsx';
+import ExportNotes from '../../components/ExportNotes.tsx';
+import { exportTargets } from '../../lib/export';
 import { sheets, sheetProblemIds, url, type Sheet } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -16,6 +18,7 @@ const { sheet } = Astro.props as { sheet: Sheet };
   <h1>{sheet.name}</h1>
   <p class="muted desc">{sheet.description}</p>
   <div class="card summary"><Progress client:load ids={sheetProblemIds(sheet)} /></div>
+  <ExportNotes client:load keys={Object.keys(exportTargets(sheet))} source={url(`/export/${sheet.id}.json`)} title={`${sheet.name} notes`} />
 
   <FilterBar />
 
